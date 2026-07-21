@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop Ahug08</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f2f2f2;
+}
+
+header{
+background:linear-gradient(90deg,#ff4b2b,#ff416c);
+color:white;
+padding:20px;
+text-align:center;
+box-shadow:0 3px 10px rgba(0,0,0,.2);
+}
+
+header h1{
+font-size:40px;
+}
+
+header p{
+margin-top:10px;
+font-size:18px;
+}
+
+.search{
+margin:20px auto;
+width:90%;
+max-width:600px;
+display:flex;
+}
+
+.search input{
+flex:1;
+padding:12px;
+border:none;
+border-radius:8px 0 0 8px;
+font-size:16px;
+}
+
+.search button{
+padding:12px 20px;
+border:none;
+background:#ff416c;
+color:white;
+border-radius:0 8px 8px 0;
+cursor:pointer;
+}
+
+.container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+padding:20px;
+}
+
+.card{
+background:white;
+width:280px;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,.15);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card img{
+width:100%;
+height:250px;
+object-fit:cover;
+}
+
+.card h2{
+padding:10px;
+font-size:22px;
+}
+
+.price{
+color:red;
+font-size:22px;
+padding:0 10px;
+font-weight:bold;
+}
+
+.buy{
+width:90%;
+margin:15px;
+padding:12px;
+border:none;
+background:#28a745;
+color:white;
+font-size:18px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.buy:hover{
+background:#218838;
+}
+
+.cart{
+background:white;
+width:90%;
+max-width:700px;
+margin:20px auto;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+footer{
+margin-top:30px;
+background:#222;
+color:white;
+padding:20px;
+text-align:center;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>🛍 Shop Ahug08</h1>
+<p>Xin chào quý khách! ❤️</p>
+<p>Chúc quý khách mua sắm vui vẻ và có trải nghiệm tuyệt vời tại Shop Ahug08.</p>
+</header>
+
+<div class="search">
+<input type="text" placeholder="Tìm kiếm sản phẩm...">
+<button>Tìm</button>
+</div>
+
+<div class="container">
+
+<div class="card">
+<img src="https://picsum.photos/400/400?1">
+<h2>Áo Thun Nam</h2>
+<p class="price">250.000đ</p>
+<button class="buy" onclick="buy('Áo Thun Nam',250000)">🛒 Mua ngay</button>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/400/400?2">
+<h2>Giày Sneaker</h2>
+<p class="price">850.000đ</p>
+<button class="buy" onclick="buy('Giày Sneaker',850000)">🛒 Mua ngay</button>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/400/400?3">
+<h2>Tai Nghe Bluetooth</h2>
+<p class="price">450.000đ</p>
+<button class="buy" onclick="buy('Tai Nghe Bluetooth',450000)">🛒 Mua ngay</button>
+</div>
+
+</div>
+
+<div class="cart">
+<h2>🛒 Giỏ hàng</h2>
+<ul id="list"></ul>
+<h3>Tổng tiền: <span id="total">0</span> đ</h3>
+</div>
+
+<footer>
+<h3>Shop Ahug08</h3>
+<p>📞 Hotline: 0123 456 789</p>
+<p>📧 Email: ahug08@gmail.com</p>
+<p>© 2026 Shop Ahug08. All rights reserved.</p>
+</footer>
+
+<script>
+let total=0;
+
+function buy(name,price){
+
+let li=document.createElement("li");
+
+li.innerHTML=name+" - "+price.toLocaleString()+" đ";
+
+document.getElementById("list").appendChild(li);
+
+total+=price;
+
+document.getElementById("total").innerHTML=total.toLocaleString();
+
+alert("Đã thêm "+name+" vào giỏ hàng!");
+}
+</script>
+
+</body>
+</html>
